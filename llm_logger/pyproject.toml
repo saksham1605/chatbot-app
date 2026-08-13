@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-logger"
+version = "0.1.0"
+description = "Auto-instrumentation SDK for LLM inference logging via Redis Streams"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.0",
+    "redis>=5.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-mock>=3.12"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["llm_logger*"]
